@@ -7,15 +7,20 @@
 
 #define FOC_PI 3.14159265358979323846f
 #define FOC_TWO_PI 6.28318530717958647692f
+#define RAD_to_DEG  57.29577951308311 //(360.0 / FOC_TWO_PI)
 #define FOC_SQRT3 1.73205080756887729353f
 #define FOC_INV_SQRT3 0.57735026918962576451f
 
-#define LUT_SIZE 256
-#define LUT_SHIFT (32 - 8) // 32 бита акк. -> 8 бит индекса
+#define LUT_SIZE 1024
+#define LUT_SHIFT (32 - 10) // 32 бита акк. -> 8 бит индекса
 #define AMP 340.0f        // амплитуда по вкусу
 
 Uint32 step;
-Uint16 rpm = 50 * 60;
+Uint16 rpm = 700 ;
+
+const float periodISR = 0.001; // sec
+static float k;// = 0xFFFFFFFF * periodISR;  4294967.296
+
 
 static float sin_lut[LUT_SIZE];
 
@@ -27,17 +32,20 @@ volatile Uint32 freq_step = 214748365UL; // шаг для 50 Гц, можно м
 static Uint32 phase_acc = 0;
 
 void InitSinLUT(void) {
-  Uint16 i;
-  for (i = 0; i < LUT_SIZE; ++i) {
+  Uint16 i; 
+ k = 0xFFFFFFFF * periodISR;//  4294967.296
+  freq_step =  (Uint32)(k * ((float)rpm/60.0)); 
+  for ( i = 0; i < LUT_SIZE; ++i) {
     sin_lut[i] = sinf(FOC_TWO_PI * (float)i / LUT_SIZE);
-  }
+  } 
+  
 }
 
 void get_SinCos(float *sin, float *cos) {
 
-  Uint16 idx = (Uint16)(phase_acc >> LUT_SHIFT); // 0..255
+  Uint16 idx = (Uint16)(phase_acc >> LUT_SHIFT); // 0..1024
   sin_out = /*AMP * */ sin_lut[idx];
-  cos_out = sin_lut[(idx + LUT_SIZE / 4) & (LUT_SIZE - 1)];
+  cos_out = sin_lut[(idx + LUT_SIZE >> 2) & (LUT_SIZE - 1)];
 
   *sin = sin_out;
   *cos = cos_out;

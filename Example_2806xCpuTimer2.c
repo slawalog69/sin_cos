@@ -21,12 +21,16 @@
 // Included Files
 //
 #include "DSP28x_Project.h"     // Device Headerfile and Examples Include File
-
+#include "math.h"   
 //
 // Function Prototypes
 //
 // __interrupt void cpu_timer0_isr(void);
 // __interrupt void cpu_timer1_isr(void);
+
+#define RAD_to_DEG  57.295779513 //(360.0 / FOC_TWO_PI)
+#define FOC_PI 3.1415926535898f
+
 __interrupt void cpu_timer2_isr(void);
 static struct CPUTIMER_VARS CpuTim2;
 void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period);
@@ -34,7 +38,7 @@ void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period);
 extern void incPhase(); 
 extern void get_SinCos(float *sin, float *cos);
 extern void InitSinLUT(void) ;
-
+float angle_rad, Angl_deg;
 float l_sin;
 float l_cos;
 //
@@ -170,6 +174,13 @@ void main(void)
     //
     while (1) {
       get_SinCos(&l_sin, &l_cos);
+     angle_rad  = atan2f(l_sin , l_cos );  
+// if(angle_rad<0.0)
+// angle_rad  =tangle_rad + FOC_PI;
+    Angl_deg = angle_rad * RAD_to_DEG;
+Angl_deg = Angl_deg<0.0?Angl_deg+360.0:Angl_deg;
+    if(angle_rad < 0.05)
+      angle_rad =0.0; 
     }
 }
 
