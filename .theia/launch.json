@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Example_2806xCpuTimer",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Example_2806xCpuTimer",
+                "resourceId": "/Example_2806xCpuTimer"
+            }
+        },
+        {
+            "name": "cpu_tim2",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "cpu_tim2",
+                "resourceId": "/cpu_tim2"
+            },
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS100v2 USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "C28xx",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
