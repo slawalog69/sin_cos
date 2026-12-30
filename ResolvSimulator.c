@@ -18,13 +18,15 @@ typedef struct {
   float sin_out, cos_out;
   float angle_rad;
   float Angl_deg;
+  float Angl_deg_full;
+
   Uint32 phase_acc;
   Uint16 idx;
 } resolver;
 
 volatile resolver Rsolv; // результаты, видимые вне ISR
 
-static void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period);
+static void mInitCpuTim(float Freq, float Period);
 static struct CPUTIMER_VARS CpuTim2;
 
 // step = (RPM/60)) * Ts * 2^32
@@ -52,7 +54,7 @@ void ini_ResolverSimulanor() {
   // ConfigCpuTimer(&CpuTimer0, 90, 1000);
   // ConfigCpuTimer(&CpuTimer1, 90, 5000);
   // ConfigCpuTimer(&CpuTimer2, 90, 2000);
-  mInitCpuTim(&CpuTim2, 90, periodISR * 1000000); // 1000);
+  mInitCpuTim( 90, periodISR * 1000000); // 1000);
 }
 
 void get_SinCos() { //(float *sin, float *cos) {
@@ -71,7 +73,10 @@ inline void incPhase() { Rsolv.phase_acc += freq_step; }
 float get_Angle_RAD() {
   // float x, y;
   get_SinCos();
-  return atan2f(Rsolv.sin_out, Rsolv.cos_out);
+  Rsolv.angle_rad = atan2f(Rsolv.sin_out, Rsolv.cos_out);
+  Rsolv.Angl_deg  = Rsolv.angle_rad * RAD_to_DEG;
+  Rsolv.Angl_deg_full = Rsolv.Angl_deg<0.0?Rsolv.Angl_deg+360.0:Rsolv.Angl_deg;
+  return Rsolv.angle_rad;
 }
 
 //
@@ -84,7 +89,7 @@ __interrupt void cpu_timer2_isr(void) {
   incPhase();
 }
 
-static void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period) {
+static void mInitCpuTim(float Freq, float Period) {
 
   //
   // Interrupts that are used in this example are re-mapped to
@@ -102,36 +107,36 @@ static void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period) {
   //
   // Initialize timer period
   //
-  Timer->CPUFreqInMHz = Freq;
-  Timer->PeriodInUSec = Period;
+  CpuTim2.CPUFreqInMHz = Freq;
+  CpuTim2.PeriodInUSec = Period;
   PeriodInClocks = (Uint32)(Freq * Period);
 
   // 2. Остановить таймер перед настройкой
-  Timer->RegsAddr->TCR.bit.TSS = 1;
+  CpuTim2.RegsAddr->TCR.bit.TSS = 1;
   // Counter decrements PRD+1 times each period
-  Timer->RegsAddr->PRD.all = PeriodInClocks - 1;
+  CpuTim2.RegsAddr->PRD.all = PeriodInClocks - 1;
 
   // 3. Период и коэффициент деления
   //    Счёт идёт от PRD вниз до 0, затем прерывание
-  Timer->RegsAddr->TPRH.all = 0; // старшая половина предделителя
-  Timer->RegsAddr->TPR.all = 0;  // младшая половина предделителя
+  CpuTim2.RegsAddr->TPRH.all = 0; // старшая половина предделителя
+  CpuTim2.RegsAddr->TPR.all = 0;  // младшая половина предделителя
 
   // 1 = Stop timer, 0 = Start/Restart Timer
   //
-  Timer->RegsAddr->TCR.bit.TSS = 1;
+  CpuTim2.RegsAddr->TCR.bit.TSS = 1;
   // 4. Перезагрузить счётчик значением периода
-  Timer->RegsAddr->TCR.bit.TRB = 1;
-  Timer->RegsAddr->TCR.bit.SOFT = 0;
-  Timer->RegsAddr->TCR.bit.FREE = 0; // Timer Free Run Disabled
+  CpuTim2.RegsAddr->TCR.bit.TRB = 1;
+  CpuTim2.RegsAddr->TCR.bit.SOFT = 0;
+  CpuTim2.RegsAddr->TCR.bit.FREE = 0; // Timer Free Run Disabled
 
   // 5. Разрешить прерывание таймера
-  Timer->RegsAddr->TCR.bit.TIE = 1;
+  CpuTim2.RegsAddr->TCR.bit.TIE = 1;
 
   // 6. Разрешить CPU-линию INT14 (PIE для TINT2 не нужен!)
   IER |= M_INT14;
 
   // 7. Запустить таймер
-  Timer->RegsAddr->TCR.bit.TSS = 0;
+  CpuTim2.RegsAddr->TCR.bit.TSS = 0;
 }
 //
 // End of File

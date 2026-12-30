@@ -28,8 +28,8 @@
 // __interrupt void cpu_timer0_isr(void);
 // __interrupt void cpu_timer1_isr(void);
 
-#define RAD_to_DEG  57.295779513 //(360.0 / FOC_TWO_PI)
-#define FOC_PI 3.1415926535898f
+// #define RAD_to_DEG  57.295779513 //(360.0 / FOC_TWO_PI)
+// #define FOC_PI 3.1415926535898f
 
 // __interrupt void cpu_timer2_isr(void);
 // void mInitCpuTim(struct CPUTIMER_VARS *Timer, float Freq, float Period);
@@ -38,9 +38,9 @@
 // extern void get_SinCos(float *sin, float *cos);
 extern void ini_ResolverSimulanor(void) ;
 extern float get_Angle_RAD() ;
-float angle_rad, Angl_deg;
-float l_sin;
-float l_cos;
+float angle_rad;
+// float l_sin;
+// float l_cos;
 //
 // Main
 //
@@ -149,8 +149,8 @@ void main(void)
      angle_rad  =  get_Angle_RAD() ;
 // if(angle_rad<0.0)
 // angle_rad  =tangle_rad + FOC_PI;
-    Angl_deg = angle_rad * RAD_to_DEG;
-Angl_deg = Angl_deg<0.0?Angl_deg+360.0:Angl_deg;
+//     Angl_deg = angle_rad * RAD_to_DEG;
+// Angl_deg = Angl_deg<0.0?Angl_deg+360.0:Angl_deg;
     // if(angle_rad < 0.05)
     //   angle_rad =0.0; 
      }

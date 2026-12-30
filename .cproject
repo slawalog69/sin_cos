@@ -4,12 +4,12 @@
         <cconfiguration id="com.ti.ccstudio.buildDefinitions.C2000.Debug.67617003">
             <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C2000.Debug.67617003" moduleId="org.eclipse.cdt.core.settings" name="Debug">
                 <macros>
-                    <stringMacro name="INSTALLROOT_HCCAL" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\calibration\hrcap"/>
-                    <stringMacro name="INSTALLROOT_F2806x_TO_MWARE" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\device_support\f2806x\MWare"/>
-                    <stringMacro name="INSTALLROOT_F2806x" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\device_support\f2806x"/>
-                    <stringMacro name="C2000WarePATH" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00"/>
-                    <stringMacro name="INSTALLROOT_IQMATH" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\math\IQmath\c28"/>
-                    <stringMacro name="INSTALLROOT_FASTRTS" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\math\FPUfastRTS\c28"/>
+                    <stringMacro name="INSTALLROOT_HCCAL" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\calibration\hrcap"/>
+                    <stringMacro name="INSTALLROOT_F2806x_TO_MWARE" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\device_support\f2806x\MWare"/>
+                    <stringMacro name="INSTALLROOT_F2806x" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\device_support\f2806x"/>
+                    <stringMacro name="C2000WarePATH" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00"/>
+                    <stringMacro name="INSTALLROOT_IQMATH" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\math\IQmath\c28"/>
+                    <stringMacro name="INSTALLROOT_FASTRTS" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\math\FPUfastRTS\c28"/>
                 </macros>
                 <externalSettings/>
                 <extensions>
@@ -42,7 +42,7 @@
                             </option>
                             <option id="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION.1665544109" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION" value="25.11.1.LTS" valueType="string"/>
                             <targetPlatform id="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.targetPlatformDebug.434538630" name="Platform" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.targetPlatformDebug"/>
-                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.builderDebug.1940719154" name="GNU Make.Debug" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.builderDebug"/>
+                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.builderDebug.1940719154" keepEnvironmentInBuildfile="false" name="GNU Make" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.builderDebug"/>
                             <tool id="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.compilerDebug.2146019707" name="C2000 Compiler" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.compilerDebug">
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.LARGE_MEMORY_MODEL.250502562" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.LARGE_MEMORY_MODEL" value="true" valueType="boolean"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.UNIFIED_MEMORY.636277568" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.UNIFIED_MEMORY" value="true" valueType="boolean"/>
@@ -50,6 +50,7 @@
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.FLOAT_SUPPORT.821021997" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.FLOAT_SUPPORT" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.FLOAT_SUPPORT.fpu32" valueType="enumerated"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.INCLUDE_PATH.297895047" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.INCLUDE_PATH" valueType="includePath">
                                     <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                    <listOptionValue value="${INSTALLROOT_F2806x}/headers/include"/>
                                     <listOptionValue value="${INSTALLROOT_F2806x}/headers/include"/>
                                     <listOptionValue value="${INSTALLROOT_F2806x}/common/include"/>
                                     <listOptionValue value="${INSTALLROOT_IQMATH}/include"/>
@@ -70,6 +71,8 @@
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.VERBOSE_DIAGNOSTICS.554012632" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.VERBOSE_DIAGNOSTICS" value="true" valueType="boolean"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.QUIET_LEVEL.48333736" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.QUIET_LEVEL" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.QUIET_LEVEL.QUIET" valueType="enumerated"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI.609964797" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI.coffabi" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.C_DIALECT.1259672098" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.C_DIALECT" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.C_DIALECT.C99" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.EXCEPTIONS.622041757" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.EXCEPTIONS" value="true" valueType="boolean"/>
                             </tool>
                             <tool id="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.linkerDebug.1619945550" name="C2000 Linker" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.exe.linkerDebug">
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.STACK_SIZE.1962565767" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.STACK_SIZE" value="0x200" valueType="string"/>

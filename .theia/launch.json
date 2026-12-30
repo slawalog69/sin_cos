@@ -1,15 +1,6 @@
 {
     "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Example_2806xCpuTimer",
-            "type": "ccs-debug",
-            "request": "launch",
-            "projectInfo": {
-                "name": "Example_2806xCpuTimer",
-                "resourceId": "/Example_2806xCpuTimer"
-            }
-        },
+    "configurations": [ 
         {
             "name": "cpu_tim2",
             "type": "ccs-debug",
